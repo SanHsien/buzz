@@ -18,6 +18,9 @@ overrides:
   # 5.0.1 / 5.0.2 respectively; pin >=5.0.2 to cover both. Removable once
   # markdown-it resolves linkify-it >=5.0.2 on its own.
   linkify-it: "^5.0.2"
+  # ws < 8.23.0 is affected by a high-severity advisory; only reached through
+  # vitest/jsdom tooling. Removable once those resolve ws >=8.23.0 on their own.
+  ws: "^8.23.0"
 patchedDependencies:
   isomorphic-git: patches/isomorphic-git.patch
   virtua@0.49.3: patches/virtua@0.49.3.patch

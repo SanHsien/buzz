@@ -550,3 +550,7 @@ OPEN PR 的 head 會漂移，結論只對 JSON 記錄的 head 有效。推進水
 CI run `45813727072` 的十個 Desktop Smoke E2E 都通過。Security job `139888395641` 另因 kube-client 2.0.1 的 [RUSTSEC-2026-0600](https://rustsec.org/advisories/RUSTSEC-2026-0600) 失敗。
 
 `cargo tree --workspace --all-features --locked --target all -e features -i kube-client` 顯示只編入 `rustls-tls` 路徑。工作區未宣告 `openssl-tls`，也沒有呼叫 OpenSSL 專用的 Kubernetes 連線 API。這次只為現有依賴圖記例外，同時在 `bans.features` 禁用 kube-client 的 `openssl-tls`。本機實際依賴圖通過 advisories 和 bans。合成的同名套件打開該功能時，cargo-deny 回報 `error[feature-banned]`。等依賴升到修補版後移除例外與禁令。
+
+## 2026-12-09：Dependabot ws 告警（#高）
+
+`pnpm-workspace.yaml`（上游擁有）加 `ws: "^8.23.0"` override，鎖檔 8.21.1 → 8.23.1。`ws` 只經 vitest／jsdom 等測試工具進來，不在產品執行期。上游同步時若 override 區塊衝突，以本條為準。驗證：`pnpm install --frozen-lockfile`、`tools\dev_check.ps1`（33 passed）、desktop 節點測試 6817/6818（`terminalBannerWave.test.mjs` 整套並行時逾時，單獨重跑 20/20 通過）。
