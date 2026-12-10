@@ -554,3 +554,10 @@ CI run `45813727072` 的十個 Desktop Smoke E2E 都通過。Security job `13988
 ## 2026-12-09：Dependabot ws 告警（#高）
 
 `pnpm-workspace.yaml`（上游擁有）加 `ws: "^8.23.0"` override，鎖檔 8.21.1 → 8.23.1。`ws` 只經 vitest／jsdom 等測試工具進來，不在產品執行期。上游同步時若 override 區塊衝突，以本條為準。驗證：`pnpm install --frozen-lockfile`、`tools\dev_check.ps1`（33 passed）、desktop 節點測試 6817/6818（`terminalBannerWave.test.mjs` 整套並行時逾時，單獨重跑 20/20 通過）。
+
+## 2026-12-10：CodeQL `rust/unsafe-deserialization` 28 筆以誤報／測試碼關閉
+
+- #192 位在單元測試的 mock push 接收端，以 `used in tests` 關閉。
+- 其餘 27 筆（#165–#191）位在 `crates/buzz-relay/src/api/` 的各個 handler（operator、invites、gifs、admin、profiles、nip_fi、git/settings、buzz_v1）。2026-12-10 逐筆讀過被標的程式行：每一筆都是 `serde_json::from_slice` 解析成具體的請求 struct（例如 `DeleteCommunityRequest`、`ClaimInviteRequest`、`Batch`），解析失敗都轉成 API 錯誤回應。`api/` 底下沒有 `typetag` 一類的多型反序列化，body 大小受 axum body limit 限制。這條 CodeQL 規則是要抓能依輸入建構任意型別的反序列化，這裡不成立，以 `false positive` 關閉。
+- 這一批曾在 12-10 被艦隊長誤判重新打開（誤用另一個檔案的 `#[cfg(test)]` 行號判斷位置），逐筆核對後再以上述理由關閉。
+- 重新打開的條件：引入多型反序列化（`typetag`、`serde_flexitos` 等），或改用非 JSON 的二進位反序列化格式。
