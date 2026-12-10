@@ -561,3 +561,24 @@ CI run `45813727072` 的十個 Desktop Smoke E2E 都通過。Security job `13988
 - 其餘 27 筆（#165–#191）位在 `crates/buzz-relay/src/api/` 的各個 handler（operator、invites、gifs、admin、profiles、nip_fi、git/settings、buzz_v1）。2026-12-10 逐筆讀過被標的程式行：每一筆都是 `serde_json::from_slice` 解析成具體的請求 struct（例如 `DeleteCommunityRequest`、`ClaimInviteRequest`、`Batch`），解析失敗都轉成 API 錯誤回應。`api/` 底下沒有 `typetag` 一類的多型反序列化，body 大小受 axum body limit 限制。這條 CodeQL 規則是要抓能依輸入建構任意型別的反序列化，這裡不成立，以 `false positive` 關閉。
 - 這一批曾在 12-10 被艦隊長誤判重新打開（誤用另一個檔案的 `#[cfg(test)]` 行號判斷位置），逐筆核對後再以上述理由關閉。
 - 重新打開的條件：引入多型反序列化（`typetag`、`serde_flexitos` 等），或改用非 JSON 的二進位反序列化格式。
+
+## 2026-12-10：RUSTSEC-2026-0620（curve25519-dalek）與 0649／0650／0659（serde_json）：升鎖檔，剩一筆加有理由的 ignore
+
+CI run `48344492120` 的 `Security Domain / Security` 在「Dependency policy」失敗，`cargo-deny` 輸出 `advisories FAILED, bans ok, licenses ok, sources ok`，五筆新公告（2026-11-29、12-06 發布）：
+
+| 公告 | 命中 | 修補版 | 處置 |
+| --- | --- | --- | --- |
+| RUSTSEC-2026-0649、0650 | `serde_json 1.0.150`（根與 `desktop/src-tauri` 鎖檔） | >= 1.0.157 | 升鎖檔 |
+| RUSTSEC-2026-0659 | 同上 | >= 1.0.156 | 同上一次升到 1.0.157 |
+| RUSTSEC-2026-0620 | `curve25519-dalek 5.0.0`（經 `ed25519-dalek 3.0.0` → `iroh 1.0.3`，`buzz-relay-mesh` 是執行期使用者） | >= 5.1.0 | 升鎖檔到 5.1.0 |
+| RUSTSEC-2026-0620 | `curve25519-dalek 4.1.3`（經 `crypto_box 0.9.1` → `mesh-llm-identity`／`mesh-llm-host-runtime`） | 無 4.x 修補（只有 >= 5.1.0） | 加 ignore，見下 |
+
+做法：`cargo update -p serde_json --precise 1.0.157` 與 `cargo update -p curve25519-dalek@5.0.0 --precise 5.1.0`，根與 `desktop/src-tauri` 各做一次，只動兩份 `Cargo.lock`，manifest 不動。
+
+**為什麼 4.1.3 只能加 ignore**：`crypto_box` 的最新穩定版 0.9.1 要求 `curve25519-dalek ^4`；0.10 只有 pre-release 且釘 `=5.0.0-pre.1`。升它得等 mesh-llm（`v0.76.2`）改依賴，不是本 repo 能解的。公告只影響 AVX-512 後端；依公告的版本表，4.0–4.1.3 要「用 nightly 編譯、且執行的 CPU 有 avx512ifma 與 avx512vl」才會啟用該後端。本 repo 的 `rust-toolchain.toml` 釘 stable `1.98.1`，`.cargo/config.toml` 與 workflow 都沒有 `rustflags`、`target-cpu` 或 `curve25519_dalek_backend`（grep 0 筆），所以此後端不會被編入。root 的路徑是只用在範例的 `buzz-mesh-smoke`；desktop 的路徑是選用的 `mesh-llm` feature。兩份 `deny.toml` 各加一筆 `RUSTSEC-2026-0620`，附上述理由。上游 `block/buzz` 的 `upstream/main` 已做同一個決定（根 `deny.toml` 對 0620 加 ignore，理由同樣是 4.1.3 經 crypto_box 0.9、AVX-512 後端只在 nightly 編入；鎖檔也是 `serde_json 1.0.157`、`curve25519-dalek 5.1.0`，2026-12-10 查證）。上游同步時以上游的條目為準；desktop 的 `deny.toml` 是 fork 自有檔，那一筆要保留。
+
+**重新評估或移除的條件**：mesh-llm 改用 `curve25519-dalek >= 5.1.0` 的 `crypto_box`，或本 repo 開始用 nightly／AVX-512 旗標編譯。
+
+**同一個 run 的 `Desktop Build (macOS)`**：不是程式問題。`Desktop macOS Domain / Desktop Build (macOS)` 的 job 沒有取得 runner（annotation：`The job was not acquired by Runner of type hosted even after multiple attempts`、`Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times`，15 分鐘後取消），外層 `Desktop Build (macOS)` 只是依 `RESULT` 為空而失敗的閘門 job。沒有可修的設定，不加重試。
+
+**驗證**：本機 `cargo-deny check`（根）四項 ok；`cd desktop/src-tauri && cargo-deny --all-features check advisories bans sources` 三項 ok（修正前兩處都紅）。

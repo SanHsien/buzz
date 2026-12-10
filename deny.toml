@@ -96,6 +96,15 @@ ignore = [
     # fork patch (SanHsien/buzz): the workspace uses only the rustls connector.
     # The matching bans.features entry below rejects any OpenSSL connector activation.
     { id = "RUSTSEC-2026-0600", reason = "kube-client uses rustls-tls; the affected openssl-tls feature is forbidden below. Remove when kube-client moves to a patched version" },
+    # fork patch (SanHsien/buzz, docs/fork/DECISIONS.md 2026-12-10): curve25519-dalek 4.1.3 is the
+    # only copy left after the lock moved 5.0.0 -> 5.1.0 (patched). It comes from crypto_box 0.9.1,
+    # which requires ^4 (0.10 is pre-release and pins =5.0.0-pre.1), pulled by mesh-llm-identity /
+    # mesh-llm-host-runtime, i.e. the examples-only buzz-mesh-smoke harness here. The bug is in the
+    # AVX-512 backend only, and on 4.0-4.1.3 that backend exists only on a nightly compiler with
+    # runtime avx512ifma+avx512vl; the repo pins stable 1.98.1 (rust-toolchain.toml) and sets no
+    # rustflags. No 4.x release is patched (>= 5.1.0 only). Remove when mesh-llm moves to crypto_box
+    # on curve25519-dalek >= 5.1.0.
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 via crypto_box 0.9.1 -> mesh-llm-identity (smoke harness); AVX-512 backend needs nightly rustc, repo builds on stable 1.98.1; no patched 4.x" },
 ]
 
 [licenses]

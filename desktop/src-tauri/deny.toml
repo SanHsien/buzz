@@ -73,6 +73,12 @@ ignore = [
     { id = "RUSTSEC-2025-0081", reason = "unic-char-property via urlpattern (Tauri); unmaintained, not vulnerable" },
     { id = "RUSTSEC-2025-0098", reason = "unic-ucd-version via urlpattern (Tauri); unmaintained, not vulnerable" },
     { id = "RUSTSEC-2025-0100", reason = "unic-ucd-ident via urlpattern (Tauri); unmaintained, not vulnerable" },
+    # 2026-12-10 (fork; mirrors the root deny.toml reason): curve25519-dalek 4.1.3 via crypto_box 0.9.1
+    # (requires ^4) -> mesh-llm-identity / mesh-llm-host-runtime, i.e. the optional `mesh-llm` feature.
+    # The lock already moved 5.0.0 -> 5.1.0 (patched). The AVX-512 bug exists on 4.0-4.1.3 only when
+    # built with a nightly compiler for a CPU with avx512ifma+avx512vl; the repo pins stable 1.98.1
+    # and sets no rustflags. No patched 4.x exists. Exit: mesh-llm moves off crypto_box 0.9.
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 via crypto_box 0.9.1 -> mesh-llm-identity (optional mesh-llm feature); AVX-512 backend needs nightly rustc, repo builds on stable 1.98.1; no patched 4.x" },
 ]
 
 [bans]
