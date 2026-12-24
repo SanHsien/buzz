@@ -3207,7 +3207,7 @@ mod tests {
     async fn spawn_script(script: &str) -> AcpClient {
         const READY: &str = "buzz-acp-test-script-ready";
         let mut client = AcpClient::spawn(
-            "bash",
+            &crate::test_bash::path(),
             &["-c".into(), format!("echo {READY}; {script}")],
             &[],
             false,
@@ -3459,6 +3459,10 @@ mod tests {
             // Pipe I/O is done. Let Tokio drive the timer wheel, whose wakeup
             // can round the deadline up to the next millisecond.
             clock_guard.abort();
+            // fork patch (SanHsien/buzz): the Windows pipe reader is a blocking
+            // task, which keeps Tokio from advancing a paused clock by itself.
+            #[cfg(windows)]
+            tokio::time::advance(std::time::Duration::from_millis(1)).await;
             assert!(matches!(read.await, Err(AcpError::IdleTimeout(duration)) if duration == idle));
         }
         tokio::time::resume();
@@ -4282,7 +4286,7 @@ sleep 1"#,
         response: &str,
     ) -> AcpClient {
         let script = format!(
-            "read -r line; printf '%s' \"$line\" > {capture}; \
+            "read -r line; printf '%s' \"$line\" > '{capture}'; \
              printf '%s\\n' '{response}'; sleep 10",
             capture = capture_path.display(),
             response = response,

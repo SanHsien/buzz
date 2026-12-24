@@ -121,9 +121,14 @@ mod tests {
             capture.display(),
             done.display()
         );
-        let mut client = AcpClient::spawn("bash", &["-c".into(), script], &[], false)
-            .await
-            .unwrap();
+        let mut client = AcpClient::spawn(
+            &crate::test_bash::path(),
+            &["-c".into(), script],
+            &[],
+            false,
+        )
+        .await
+        .unwrap();
         let prompt = "x".repeat(300_000);
         // Recreates the pool's control-select ownership, not its relay loop.
         // The child does not read until AFTER cleanup attempts have returned.
@@ -170,9 +175,14 @@ mod tests {
             ready.display(),
             capture.display()
         );
-        let mut client = AcpClient::spawn("bash", &["-c".into(), script], &[], false)
-            .await
-            .unwrap();
+        let mut client = AcpClient::spawn(
+            &crate::test_bash::path(),
+            &["-c".into(), script],
+            &[],
+            false,
+        )
+        .await
+        .unwrap();
         tokio::select! {
             biased;
             result = client.session_prompt_with_idle_timeout(
@@ -205,9 +215,14 @@ printf '%s\n' '{"jsonrpc":"2.0","id":0,"error":{"code":-32602,"message":"bad inp
 read -r line
 printf '%s\n' '{"jsonrpc":"2.0","id":1,"result":{"stopReason":"end_turn"}}'
 sleep 10"#;
-        let mut client = AcpClient::spawn("bash", &["-c".into(), script.into()], &[], false)
-            .await
-            .unwrap();
+        let mut client = AcpClient::spawn(
+            &crate::test_bash::path(),
+            &["-c".into(), script.into()],
+            &[],
+            false,
+        )
+        .await
+        .unwrap();
         assert!(matches!(
             client
                 .session_prompt_with_idle_timeout(

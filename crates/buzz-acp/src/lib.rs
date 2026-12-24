@@ -23,6 +23,8 @@ mod runtime;
 use runtime::{AgentRuntime, PoolStartup, SessionMode};
 mod scope;
 mod setup_mode;
+#[cfg(test)]
+mod test_bash;
 mod usage;
 
 pub use usage::TurnUsage;
@@ -10881,9 +10883,14 @@ mod edit_native_steer_tests {
         let script = format!(
             r#"while IFS= read -r line; do printf '%s\n' "$line" >> '{quoted_capture}'; done"#
         );
-        let acp = acp::AcpClient::spawn("bash", &["-c".into(), script], &[], false)
-            .await
-            .expect("spawn holding ACP");
+        let acp = acp::AcpClient::spawn(
+            &crate::test_bash::path(),
+            &["-c".into(), script],
+            &[],
+            false,
+        )
+        .await
+        .expect("spawn holding ACP");
         let ingress = |event: nostr::Event| NormalListenerIngress {
             buzz_event: relay::BuzzEvent {
                 connection_generation: 0,

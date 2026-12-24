@@ -350,6 +350,20 @@ async fn blocked_recovery_write_is_bounded_and_retains_loss() {
     // not read it. This tests the real production write/timeout, not a mock sink.
     state.active_filters.get_mut(&ch).unwrap().kinds = Some(vec![9; 8_000_000]);
     state.channel_dropped_since.insert(ch, 700);
+    // fork patch (SanHsien/buzz): Windows accepts one send of any size while the
+    // socket has room, so fill it until a write blocks.
+    #[cfg(windows)]
+    {
+        let mut blocked = false;
+        for _ in 0..64 {
+            let chunk = Message::Binary(vec![0; 1024 * 1024].into());
+            if ws_send_timeout(&mut client, chunk, 1).await.is_err() {
+                blocked = true;
+                break;
+            }
+        }
+        assert!(blocked, "the stalled socket should stop accepting writes");
+    }
     let (tx, _rx) = mpsc::channel(1);
     let started = tokio::time::Instant::now();
     timeout(

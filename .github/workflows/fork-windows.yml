@@ -4,7 +4,7 @@ name: Fork Windows
 # (about 40 jobs on every push) is manual here and this is the gate (docs/fork/DECISIONS.md, 2026-12-24).
 on:
   push:
-    branches: [main, fix/sec-1224]
+    branches: [main]
     paths: &product
       - crates/**
       - desktop/**
