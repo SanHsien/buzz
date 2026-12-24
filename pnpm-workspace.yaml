@@ -21,6 +21,11 @@ overrides:
   # ws < 8.23.0 is affected by a high-severity advisory; only reached through
   # vitest/jsdom tooling. Removable once those resolve ws >=8.23.0 on their own.
   ws: "^8.23.0"
+  # fork patch (SanHsien/buzz): build and test tooling still resolves versions with
+  # open advisories. Drop each line once upstream resolves the fixed version.
+  parse5@8: "^8.1.1"
+  postcss-selector-parser@6: "^6.1.6"
+  semver@6: "^6.3.2"
 patchedDependencies:
   isomorphic-git: patches/isomorphic-git.patch
   virtua@0.49.3: patches/virtua@0.49.3.patch

@@ -583,6 +583,11 @@ CI run `48344492120` 的 `Security Domain / Security` 在「Dependency policy」
 
 **驗證**：本機 `cargo-deny check`（根）四項 ok；`cd desktop/src-tauri && cargo-deny --all-features check advisories bans sources` 三項 ok（修正前兩處都紅）。
 
+## 2026-12-25：Windows 上的 ACP 測試與前端套件警示
+
+- `buzz-acp` 的測試直接執行 `bash`，在 Windows 會先找到 WSL 而失敗。測試改找 Git Bash；另有兩支測試依賴 Unix 管線與連線緩衝的行為，補上 Windows 專用步驟。沒有跳過任何測試，產品碼不變；1047 項通過。
+- `parse5`、`postcss-selector-parser`、`semver` 三個警示來自間接依賴，用 `pnpm-workspace.yaml` 覆寫到修正版。`pnpm audit` 為 0，桌面前端測試與建置通過。
+
 ## 2026-12-24：上游 workflow 改成只能手動，自動檢查只留 Windows
 
 **起因**：GitHub 在 2026-12-24 以用量為由停用本 fork 的 Actions。每次推 `main` 會同時觸發上游的 `ci.yml`（約 40 個工作，含 10 份 Playwright、3 份整合測試、2 種 musl 交叉編譯、macOS）、Docker、Sprig、Helm 等。本 fork 沒有自己的產品功能，也不發布這些東西；維護者只用 Windows（2026-12-22）。
