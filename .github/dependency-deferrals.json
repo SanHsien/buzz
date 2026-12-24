@@ -109,14 +109,6 @@
       "deferredLatest": "0.4.3",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
-    "github/codeql-action/analyze": {
-      "deferredLatest": "4.39.3",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 4.39.3."
-    },
-    "github/codeql-action/init": {
-      "deferredLatest": "4.39.3",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 4.39.3."
-    },
     "helm/chart-testing-action": {
       "deferredLatest": "2.9.0",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
