@@ -2,24 +2,24 @@
   "_comment": "Reviewed-but-not-now decisions for tools/check_dependency_freshness.py. Each entry needs deferredLatest and reason; it expires by itself once the registry passes that release. A permanent policy belongs on the declaring line as `# freshness-hold:` instead.",
   "deferrals": {
     "@mediapipe/tasks-vision": {
-      "deferredLatest": "1.2.3",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 1.2.2. Re-reviewed 2026-11-13 at 1.2.3."
+      "deferredLatest": "1.5.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 1.2.2. Re-reviewed 2026-11-13 at 1.2.3. Re-checked 2026-12-25 at 1.5.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "@tauri-apps/api": {
-      "deferredLatest": "2.12.4",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "2.13.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 2.13.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "@tauri-apps/cli": {
-      "deferredLatest": "2.12.4",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "2.13.1",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 2.13.1: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "@tauri-apps/plugin-opener": {
       "deferredLatest": "2.7.3",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-reviewed 2026-11-13 at 2.7.3."
     },
     "@testing-library/jest-dom": {
-      "deferredLatest": "7.0.1",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "8.0.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 8.0.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "actions/attest-build-provenance": {
       "deferredLatest": "4.2.2",
@@ -38,16 +38,16 @@
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "actions/create-github-app-token": {
-      "deferredLatest": "3.3.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "3.5.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 3.5.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "actions/download-artifact": {
       "deferredLatest": "8.0.2",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "actions/setup-node": {
-      "deferredLatest": "7.1.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "7.2.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 7.2.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "actions/setup-python": {
       "deferredLatest": "7.1.0",
@@ -78,8 +78,8 @@
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "diff": {
-      "deferredLatest": "9.0.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "10.0.1",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 10.0.1: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "dirs": {
       "deferredLatest": "7.0.0",
@@ -102,12 +102,12 @@
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "evalexpr": {
-      "deferredLatest": "13.1.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "14.0.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 14.0.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "getrandom": {
-      "deferredLatest": "0.4.3",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "0.4.4",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 0.4.4: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "helm/chart-testing-action": {
       "deferredLatest": "2.9.0",
@@ -126,12 +126,12 @@
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "jsdom": {
-      "deferredLatest": "31.0.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 31.0.0."
+      "deferredLatest": "31.3.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 31.0.0. Re-checked 2026-12-25 at 31.3.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "jsonwebtoken": {
-      "deferredLatest": "11.1.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "12.0.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 12.0.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "k8s-openapi": {
       "deferredLatest": "0.29.0",
@@ -142,36 +142,36 @@
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "kube": {
-      "deferredLatest": "5.1.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 5.0.0. Re-reviewed 2026-11-13 at 5.1.0 (same kube 5 reasons: chrono to jiff, Error::Api boxed, rmcp and k8s-openapi feature changes)."
+      "deferredLatest": "5.3.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 5.0.0. Re-reviewed 2026-11-13 at 5.1.0 (same kube 5 reasons: chrono to jiff, Error::Api boxed, rmcp and k8s-openapi feature changes). Re-checked 2026-12-25 at 5.3.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "launchdarkly-server-sdk": {
-      "deferredLatest": "3.3.2",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "3.4.1",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 3.4.1: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "lru": {
-      "deferredLatest": "0.19.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "0.19.2",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 0.19.2: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "minicbor": {
       "deferredLatest": "2.3.1",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "motion": {
-      "deferredLatest": "14.13.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 14.10.1. Re-reviewed 2026-11-13 at 14.12.0. Re-reviewed 2026-11-13 at 14.13.0."
+      "deferredLatest": "15.0.3",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 14.10.1. Re-reviewed 2026-11-13 at 14.12.0. Re-reviewed 2026-11-13 at 14.13.0. Re-checked 2026-12-25 at 15.0.3: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "neteq": {
-      "deferredLatest": "0.9.1",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "1.0.4",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 1.0.4: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "nostr": {
-      "deferredLatest": "0.45.7",
-      "reason": "nostr 0.45 removed the crate-root re-exports (nostr::Event, Keys, PublicKey, Kind, Tag, Filter, EventBuilder, SECP256K1, plus the nostr::secp256k1 and nostr::hashes re-exports); a trial bump on 2026-11-07 failed in buzz-core alone with 55 resolution errors, and nostr is imported by 404 .rs files across 25 workspace crates and the Tauri crate. Upstream block/buzz main still declares nostr 0.44, so migrating here would fork the whole codebase from upstream. Trigger: upstream bumps nostr (arrives with the next sync), or the registry passes 0.45.7."
+      "deferredLatest": "0.45.11",
+      "reason": "nostr 0.45 removed the crate-root re-exports (nostr::Event, Keys, PublicKey, Kind, Tag, Filter, EventBuilder, SECP256K1, plus the nostr::secp256k1 and nostr::hashes re-exports); a trial bump on 2026-11-07 failed in buzz-core alone with 55 resolution errors, and nostr is imported by 404 .rs files across 25 workspace crates and the Tauri crate. Upstream block/buzz main still declares nostr 0.44, so migrating here would fork the whole codebase from upstream. Trigger: upstream bumps nostr (arrives with the next sync), or the registry passes 0.45.7. Re-checked 2026-12-25 at 0.45.11: the declaration here is unchanged and the reason above still applies; the trial bump was not repeated."
     },
     "openai/codex-action": {
-      "deferredLatest": "1.13",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "1.16",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 1.16: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "opentelemetry": {
       "deferredLatest": "0.33.1",
@@ -198,32 +198,32 @@
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 6.1.1."
     },
     "quick-xml": {
-      "deferredLatest": "0.42.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "0.43.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 0.43.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "rodio": {
       "deferredLatest": "0.23.0",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "rubato": {
-      "deferredLatest": "5.1.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-reviewed 2026-11-13 at 5.1.0."
+      "deferredLatest": "5.1.1",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-reviewed 2026-11-13 at 5.1.0. Re-checked 2026-12-25 at 5.1.1: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "rusqlite": {
-      "deferredLatest": "0.42.0",
-      "reason": "Cannot resolve: rusqlite 0.41 needs libsqlite3-sys 0.39, which `links = \"sqlite3\"`, while the git dependency mesh-llm-log-store (tag v0.76.2, pulled in by mesh-llm-host-runtime in desktop/src-tauri) requires rusqlite ^0.40 / libsqlite3-sys ^0.38 and cargo allows one sqlite3 native link per graph (`cargo update` fails on 2026-11-07). Trigger: the mesh-llm tag pinned in desktop/src-tauri/Cargo.toml moves to a release that depends on rusqlite 0.41, or the registry passes 0.42.0. Re-reviewed 2026-11-13: 0.42.0 is outside mesh-llm-log-store's ^0.40 as well, so the conflict stands."
+      "deferredLatest": "0.44.0",
+      "reason": "Cannot resolve: rusqlite 0.41 needs libsqlite3-sys 0.39, which `links = \"sqlite3\"`, while the git dependency mesh-llm-log-store (tag v0.76.2, pulled in by mesh-llm-host-runtime in desktop/src-tauri) requires rusqlite ^0.40 / libsqlite3-sys ^0.38 and cargo allows one sqlite3 native link per graph (`cargo update` fails on 2026-11-07). Trigger: the mesh-llm tag pinned in desktop/src-tauri/Cargo.toml moves to a release that depends on rusqlite 0.41, or the registry passes 0.42.0. Re-reviewed 2026-11-13: 0.42.0 is outside mesh-llm-log-store's ^0.40 as well, so the conflict stands. Re-checked 2026-12-25 at 0.44.0: the declaration here is unchanged and the reason above still applies; the trial bump was not repeated."
     },
     "rust-s3": {
-      "deferredLatest": "0.38.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "0.39.1",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 0.39.1: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "secp256k1": {
       "deferredLatest": "0.33.1",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "sherpa-onnx": {
-      "deferredLatest": "2.0.1",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-10-28 at 2.0.1."
+      "deferredLatest": "2.0.4",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-10-28 at 2.0.1. Re-checked 2026-12-25 at 2.0.4: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "swatinem/rust-cache": {
       "deferredLatest": "2.9.3",
@@ -238,20 +238,20 @@
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-reviewed 2026-11-13 at 3.0.10 (major bump; manifest declaration syn = 2 stays)."
     },
     "taiki-e/install-action": {
-      "deferredLatest": "2.90.3",
-      "reason": "Re-reviewed 2026-11-13 (latest 2.90.3, was 2.90.2): the reasons that follow still hold; the six pins are upstream-owned. Re-reviewed 2026-11-07 (latest 2.90.2); earlier re-review 2026-10-28 after the 2026-10-27 entry (2.87.32) expired on the next patch release (2.87.33, published 2026-10-28). Not upgraded: the six pins (v2.79.15, in _ci-relay.yml, _ci-rust.yml, sprig.yml) are upstream-owned and upstream main 24a3706, now merged into the fork, still pins the same SHA; the exact tool versions the workflows request (cargo-nextest@0.9.136, cross@0.2.5) can only be exercised by the fork's own CI after a push. The action ships a patch every 2-5 days, so this entry will lapse again; each lapse is a re-ask, not a decision. Trigger: upstream bumps the pin (arrives with the next sync), or the fork starts owning its CI workflows."
+      "deferredLatest": "2.91.8",
+      "reason": "Re-reviewed 2026-11-13 (latest 2.90.3, was 2.90.2): the reasons that follow still hold; the six pins are upstream-owned. Re-reviewed 2026-11-07 (latest 2.90.2); earlier re-review 2026-10-28 after the 2026-10-27 entry (2.87.32) expired on the next patch release (2.87.33, published 2026-10-28). Not upgraded: the six pins (v2.79.15, in _ci-relay.yml, _ci-rust.yml, sprig.yml) are upstream-owned and upstream main 24a3706, now merged into the fork, still pins the same SHA; the exact tool versions the workflows request (cargo-nextest@0.9.136, cross@0.2.5) can only be exercised by the fork's own CI after a push. The action ships a patch every 2-5 days, so this entry will lapse again; each lapse is a re-ask, not a decision. Trigger: upstream bumps the pin (arrives with the next sync), or the fork starts owning its CI workflows. Re-checked 2026-12-25 at 2.91.8: the declaration here is unchanged and the reason above still applies; the trial bump was not repeated."
     },
     "tokenizers": {
-      "deferredLatest": "0.23.2",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "1.0.1",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 1.0.1: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "tokio-tungstenite": {
       "deferredLatest": "0.30.0",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "toml": {
-      "deferredLatest": "1.2.1+spec-1.1.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 1.2.1+spec-1.1.0."
+      "deferredLatest": "1.2.3",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 1.2.1+spec-1.1.0. Re-checked 2026-12-25 at 1.2.3: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "tower-http": {
       "deferredLatest": "0.7.1",
@@ -266,24 +266,60 @@
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "typescript": {
-      "deferredLatest": "7.0.2",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "7.1.2",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 7.1.2: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "ulid": {
       "deferredLatest": "3.0.0",
       "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
     },
     "virtua": {
-      "deferredLatest": "0.54.2",
-      "reason": "Patched dependency: patches/virtua@0.49.3.patch edits the minified lib/index.cjs and lib/index.js and widens the Virtualizer `itemSize` type to accept a per-item function. virtua 0.54.2 restructured those internals and still declares `itemSize?: number` only, so the patch neither applies nor has an upstream equivalent; a rebase means re-implementing the feature inside the scroll engine and re-validating timeline scroll anchoring. Upstream block/buzz main still pins virtua 0.49.3 with the same patch. Trigger: virtua ships function-valued itemSize, or upstream rebases the patch, or the registry passes 0.54.2."
+      "deferredLatest": "0.56.1",
+      "reason": "Patched dependency: patches/virtua@0.49.3.patch edits the minified lib/index.cjs and lib/index.js and widens the Virtualizer `itemSize` type to accept a per-item function. virtua 0.54.2 restructured those internals and still declares `itemSize?: number` only, so the patch neither applies nor has an upstream equivalent; a rebase means re-implementing the feature inside the scroll engine and re-validating timeline scroll anchoring. Upstream block/buzz main still pins virtua 0.49.3 with the same patch. Trigger: virtua ships function-valued itemSize, or upstream rebases the patch, or the registry passes 0.54.2. Re-checked 2026-12-25 at 0.56.1: the declaration here is unchanged and the reason above still applies; the trial bump was not repeated."
     },
     "vitest": {
-      "deferredLatest": "5.1.0",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 5.1.0."
+      "deferredLatest": "5.1.2",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26; re-reviewed 2026-11-07 at 5.1.0. Re-checked 2026-12-25 at 5.1.2: same policy; security fixes are tracked by Dependabot alerts, not by this list."
     },
     "window-vibrancy": {
-      "deferredLatest": "0.8.1",
-      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26."
+      "deferredLatest": "0.9.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. Reviewed 2026-10-26. Re-checked 2026-12-25 at 0.9.0: same policy; security fixes are tracked by Dependabot alerts, not by this list."
+    },
+    "earshot": {
+      "deferredLatest": "2.0.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 2.0.0: no open Dependabot alert for it."
+    },
+    "metrics": {
+      "deferredLatest": "0.25.1",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 0.25.1: no open Dependabot alert for it."
+    },
+    "metrics-exporter-prometheus": {
+      "deferredLatest": "0.19.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 0.19.0: no open Dependabot alert for it."
+    },
+    "metrics-util": {
+      "deferredLatest": "0.21.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 0.21.0: no open Dependabot alert for it."
+    },
+    "nix": {
+      "deferredLatest": "0.32.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 0.32.0: no open Dependabot alert for it."
+    },
+    "webkit2gtk": {
+      "deferredLatest": "3.1.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 3.1.0: no open Dependabot alert for it."
+    },
+    "windows-sys": {
+      "deferredLatest": "0.101.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 0.101.0: no open Dependabot alert for it."
+    },
+    "actions/setup-java": {
+      "deferredLatest": "6.3.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 6.3.0: no open Dependabot alert for it."
+    },
+    "block/apple-codesign-action": {
+      "deferredLatest": "1.2.0",
+      "reason": "Product dependency declarations and workflow pins are upstream-owned and this fork carries no product changes to them (docs/fork/DECISIONS.md, 2026-10-26); floors move with upstream commits. First reviewed 2026-12-25 at 1.2.0: no open Dependabot alert for it."
     }
   }
 }
