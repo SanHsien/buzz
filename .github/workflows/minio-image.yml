@@ -3,19 +3,8 @@ name: MinIO image
 # A separate publisher, never a dependency of ordinary CI. Image changes get
 # a build/smoke test on PRs; only reviewed main commits can move :latest.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/ci/minio/**'
-      - '.github/workflows/minio-image.yml'
-      - 'docker-compose.yml'
-      - 'docker-compose.ci.yml'
-  pull_request:
-    paths:
-      - '.github/ci/minio/**'
-      - '.github/workflows/minio-image.yml'
-      - 'docker-compose.yml'
-      - 'docker-compose.ci.yml'
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
   workflow_dispatch:
 
 concurrency:

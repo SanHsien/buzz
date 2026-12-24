@@ -582,3 +582,18 @@ CI run `48344492120` 的 `Security Domain / Security` 在「Dependency policy」
 **同一個 run 的 `Desktop Build (macOS)`**：不是程式問題。`Desktop macOS Domain / Desktop Build (macOS)` 的 job 沒有取得 runner（annotation：`The job was not acquired by Runner of type hosted even after multiple attempts`、`Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times`，15 分鐘後取消），外層 `Desktop Build (macOS)` 只是依 `RESULT` 為空而失敗的閘門 job。沒有可修的設定，不加重試。
 
 **驗證**：本機 `cargo-deny check`（根）四項 ok；`cd desktop/src-tauri && cargo-deny --all-features check advisories bans sources` 三項 ok（修正前兩處都紅）。
+
+## 2026-12-24：上游 workflow 改成只能手動，自動檢查只留 Windows
+
+**起因**：GitHub 在 2026-12-24 以用量為由停用本 fork 的 Actions。每次推 `main` 會同時觸發上游的 `ci.yml`（約 40 個工作，含 10 份 Playwright、3 份整合測試、2 種 musl 交叉編譯、macOS）、Docker、Sprig、Helm 等。本 fork 沒有自己的產品功能，也不發布這些東西；維護者只用 Windows（2026-12-22）。
+
+**做法**：
+- 13 支上游 workflow 只留 `workflow_dispatch`，檔案保留，同步上游時衝突最小；清單見 `FORK.md`。
+- 新增 `fork-windows.yml`，只在產品碼、鎖檔或相關 workflow 有變更時跑：上游的 Windows Rust 工作（clippy、check、Tauri 測試）、桌面前端的 lint／測試／建置、桌面會用到的 crate 單元測試，以及 `cargo-deny`（Linux runner，與平台無關）。
+- `fork-tools.yml` 拿掉 Ubuntu 那一份。
+- CodeQL、依賴新鮮度、上游檢查不變。
+- `tests/fork` 新增檢查：不在允許清單的 workflow 只要帶自動觸發，或自動跑的 workflow 用到 macOS，就會失敗。同步上游時照它的提示改回手動。
+
+**不再自動檢查的**：中繼器等伺服器端 crate 的測試與 Postgres 整合測試、Playwright、網頁、行動端、映像檔。這些只在 Linux 主機或手機上執行，本 fork 不部署也不修改。2026-10-26「不在 Windows 跑上游 CI」由本條取代。
+
+**重新評估的條件**：本 fork 開始自己部署中繼器，或開始修改伺服器、網頁、行動端的產品碼。

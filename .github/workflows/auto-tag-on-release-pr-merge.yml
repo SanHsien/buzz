@@ -26,9 +26,9 @@ name: Auto-tag on Release PR Merge
 # ships mobile.
 
 on:
-  pull_request:
-    types: [closed]
-    branches: [main]
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
+  workflow_dispatch:
 
 permissions:
   contents: read

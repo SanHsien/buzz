@@ -14,9 +14,8 @@ name: Sprig
 #   - workflow_dispatch → manual canary build (no release publish unless asked)
 
 on:
-  push:
-    branches: [main]
-    tags: ["sprig-v*"]
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
   workflow_dispatch:
     inputs:
       publish:

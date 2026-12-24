@@ -164,6 +164,36 @@ def test_no_workflow_pin_in_the_tree_gets_a_floor_from_its_sha() -> None:
             assert row["minimum"] == "", row
 
 
+# Workflows this fork runs by itself. Everything else is upstream's and stays manual: GitHub
+# suspended the fork's Actions for the volume those created (docs/fork/DECISIONS.md, 2026-12-24).
+AUTOMATIC_WORKFLOWS = {
+    "codeql.yml",
+    "dependency-freshness.yml",
+    "fork-tools.yml",
+    "fork-windows.yml",
+    "upstream-check.yml",
+}
+
+
+def test_an_upstream_sync_cannot_bring_back_automatic_upstream_workflows() -> None:
+    automatic = set()
+    for path in [*WORKFLOWS.glob("*.yml"), *WORKFLOWS.glob("*.yaml")]:
+        data = _workflow(path.name)
+        triggers = data.get("on", data.get(True))  # YAML 1.1 reads a bare `on` as True
+        names = {triggers} if isinstance(triggers, str) else set(triggers)
+        if names - {"workflow_dispatch", "workflow_call"}:
+            automatic.add(path.name)
+    assert automatic == AUTOMATIC_WORKFLOWS
+
+
+def test_automatic_workflows_do_not_use_macos_runners() -> None:
+    for name in AUTOMATIC_WORKFLOWS:
+        for job_id, job in _workflow(name)["jobs"].items():
+            assert "macos" not in str(job.get("runs-on", "")) + str(job.get("strategy", "")), (
+                f"{name}:{job_id}"
+            )
+
+
 def _hanging_run(*_args, **kwargs):
     """A subprocess.run stand-in for a stalled network: it only returns if given a deadline."""
     import subprocess

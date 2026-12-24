@@ -1,8 +1,8 @@
 name: CI
 on:
-  push:
-    branches: [main, release]
-  pull_request:
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}

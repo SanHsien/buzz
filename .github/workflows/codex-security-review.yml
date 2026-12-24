@@ -1,15 +1,9 @@
 name: Codex Security Review
 
-on: # zizmor: ignore[dangerous-triggers] untrusted PR code is inspected only in an isolated read-only job
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, ready_for_review, synchronize]
-  issue_comment:
-    types: [created]
-  push:
-    branches: [main]
-  repository_dispatch:
-    types: [codex-security-review-reconcile]
+on:
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
+  workflow_dispatch:
 
 jobs:
   prepare-review:

@@ -9,35 +9,8 @@ name: Mesh Lifecycle
 # for its two-node smokes (tiny CPU model, one runner, real QUIC mesh).
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'crates/buzz-mesh-smoke/**'
-      - 'crates/buzz-relay/Cargo.toml'
-      - 'crates/buzz-admin/**'
-      - 'crates/buzz-test-client/**'
-      - 'crates/buzz-ws-client/**'
-      - 'Cargo.lock'
-      - 'desktop/src-tauri/src/mesh_llm/**'
-      - 'scripts/ci-mesh-lifecycle-smoke.sh'
-      - 'scripts/start-relay-for-tests.sh'
-      - '.github/workflows/mesh-lifecycle.yml'
-      - 'docker-compose.yml'
-      - 'docker-compose.ci.yml'
-  pull_request:
-    paths:
-      - 'crates/buzz-mesh-smoke/**'
-      - 'crates/buzz-relay/Cargo.toml'
-      - 'crates/buzz-admin/**'
-      - 'crates/buzz-test-client/**'
-      - 'crates/buzz-ws-client/**'
-      - 'Cargo.lock'
-      - 'desktop/src-tauri/src/mesh_llm/**'
-      - 'scripts/ci-mesh-lifecycle-smoke.sh'
-      - 'scripts/start-relay-for-tests.sh'
-      - '.github/workflows/mesh-lifecycle.yml'
-      - 'docker-compose.yml'
-      - 'docker-compose.ci.yml'
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
   workflow_dispatch:
 
 concurrency:

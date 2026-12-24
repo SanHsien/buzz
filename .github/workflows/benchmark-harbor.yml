@@ -1,17 +1,9 @@
 name: Harbor Buzz Orchestra
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "benchmarks/harbor-buzz-orchestra/**"
-      - "benchmarks/buzz-dataset/**"
-      - ".github/workflows/benchmark-harbor.yml"
-  pull_request:
-    paths:
-      - "benchmarks/harbor-buzz-orchestra/**"
-      - "benchmarks/buzz-dataset/**"
-      - ".github/workflows/benchmark-harbor.yml"
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
+  workflow_dispatch:
 
 permissions:
   contents: read

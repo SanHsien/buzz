@@ -54,28 +54,8 @@ name: Docker image
 # and main pushes (no semver tag) never produce :latest.
 
 on:
-  push:
-    branches: [main]
-    tags: ["relay-v[0-9]*"]
-  pull_request:
-    paths:
-      - "Dockerfile"
-      - "Dockerfile.push-gateway"
-      - ".dockerignore"
-      - ".github/workflows/docker.yml"
-      - "deploy/charts/buzz/Chart.yaml"
-      - "scripts/create-deployment-eligibility-predicate.jq"
-      - "scripts/select-qualified-ci-run.jq"
-      - "scripts/test-relay-image-eligibility-workflow.sh"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "rust-toolchain.toml"
-      - "crates/**"
-      - "web/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "pnpm-workspace.yaml"
-      - "patches/**"
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
   workflow_dispatch:
     inputs:
       version:

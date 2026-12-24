@@ -113,7 +113,8 @@ jobs:
     # fork patch (SanHsien/buzz): no warm cache outside block, so allow a cold build to
     # finish (docs/fork/DECISIONS.md).
     timeout-minutes: ${{ github.repository_owner == 'block' && 45 || 90 }}
-    if: inputs.lane == 'required' && (github.event_name == 'push' || inputs.rust || inputs.desktop_rust)
+    # fork patch (SanHsien/buzz): the `windows` lane runs this job alone (fork-windows.yml).
+    if: (inputs.lane == 'required' || inputs.lane == 'windows') && (github.event_name == 'push' || inputs.rust || inputs.desktop_rust)
     permissions:
       contents: read
     env:

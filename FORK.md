@@ -18,7 +18,7 @@
 | `FORK.md`、`NOTICE.md`、`docs/fork/` | 來源、授權、決策與同步說明 |
 | `tools/check_upstream_updates.py`、`tools/upstream_baseline.json` | 上游 commit／PR／issue 增量檢查與水位 |
 | `tools/check_dependency_freshness.py`、`.github/dependency-deferrals.json` | 每月比對宣告的依賴下限（npm、Cargo、workflow pins） |
-| `.github/workflows/upstream-check.yml`、`dependency-freshness.yml`、`codeql.yml`、`fork-tools.yml` | 上述檢查、CodeQL、維護工具測試 |
+| `.github/workflows/upstream-check.yml`、`dependency-freshness.yml`、`codeql.yml`、`fork-tools.yml`、`fork-windows.yml` | 上述檢查、CodeQL、維護工具測試、Windows 建置與測試 |
 | `.github/dependabot.yml` | 上游用 Renovate，本 fork 改用 Dependabot |
 | `.cursor/rules/no-upstream-pr.mdc` | 防呆：禁止誤對上游開 PR 或推送 |
 | `tests/fork/`、`tools/dev_check.ps1` | 維護工具的測試與本機 gate |
@@ -32,6 +32,8 @@
 |---|---|
 | `.github/workflows/docker.yml`、`.github/workflows/sprig-image.yml` | 非 `block` owner 只 build、不 push（映像名固定在 `ghcr.io/block/*`） |
 | `.github/workflows/sprig.yml` | 滾動 release 與 `sprig-v*` tag release 兩個發佈 job 都只在 `block` owner 執行 |
+| `.github/workflows/auto-tag-on-release-pr-merge.yml`、`.github/workflows/benchmark-harbor.yml`、`.github/workflows/ci.yml`、`.github/workflows/codex-security-review.yml`、`.github/workflows/desktop-release-candidate.yml`、`.github/workflows/docker.yml`、`.github/workflows/helm-chart.yml`、`.github/workflows/mesh-lifecycle.yml`、`.github/workflows/minio-image.yml`、`.github/workflows/push-gateway-helm-chart.yml`、`.github/workflows/release.yml`、`.github/workflows/sprig-image.yml`、`.github/workflows/sprig.yml` | 觸發條件只留 `workflow_dispatch`（2026-12-24）：上游的發布、映像檔、伺服器與跨平台檢查，本 fork 用不到，曾讓 GitHub 停用 Actions。自動跑的改由 `fork-windows.yml` 負責；`tests/fork` 會擋下同步上游時帶回來的自動觸發 |
+| `.github/workflows/_ci-rust.yml`（`windows-rust` 的 `if`） | 多收一個 `windows` lane，讓 `fork-windows.yml` 只跑這個工作（2026-12-24） |
 | `.github/workflows/_ci-rust.yml` | 非 `block` owner 時 Windows Rust 逾時 45 → 90 分鐘（無暖快取） |
 | `deny.toml` | `RUSTSEC-2026-0253`（lru 0.16.4）一條帶影響評估與移除條件的 ignore（`RUSTSEC-2026-0387` 已由上游 `d676c7b` 的 p256 0.14 取代，ignore 移除）；`RUSTSEC-2026-0459` 的註解加註「只對根 workspace 成立」；`RUSTSEC-2026-0462` 的 ignore 與 rmcp 的 `bans` wrapper／feature 圍欄隨 buzz-agent 遷移移除 |
 | `.github/workflows/_ci-security.yml`、`desktop/src-tauri/deny.toml`（fork 新增） | 根目錄 `cargo-deny check` 不讀 `desktop/src-tauri`（獨立 workspace 與鎖檔）；加一步以桌面自己的 `deny.toml`、`--all-features` 檢查 advisories／bans／sources，RUSTSEC-2026-0459 等例外各帶理由與退出條件（2026-11-11 獨立覆核發現）。根目錄 `deny.toml` 的 0459 註解改為只對根 workspace 成立；2026-11-23 補 zip 4／8 的 0545–0548 與 chrono／humantime（0543／0542）例外，url 升 2.5.9（RUSTSEC-2026-0592），見 `docs/fork/DECISIONS.md` 2026-11-23 |

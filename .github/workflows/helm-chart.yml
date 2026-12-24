@@ -16,6 +16,8 @@ name: helm chart
 #   inputs.version.
 
 on:
+  # fork patch (SanHsien/buzz): manual only. Upstream release, image, server and cross-platform
+  # lanes; this fork ships none of them and maintains Windows only (docs/fork/DECISIONS.md, 2026-12-24).
   workflow_dispatch:
     inputs:
       version:
@@ -25,21 +27,6 @@ on:
         description: "Chart tag ref to publish, e.g. chart-v0.1.0 (required when version is set)"
         required: false
         default: main
-  push:
-    # No `paths` filter here: GitHub applies a push `paths` filter to tag
-    # pushes too, so a `chart-v*` tag whose commit didn't touch a chart file
-    # would be filtered out and never publish. docker.yml / release.yml / sprig
-    # all keep `paths` out of a tag-carrying `push` for exactly this reason —
-    # PR runs stay scoped via `pull_request.paths` below; main pushes lint
-    # unconditionally (cheap), and tag pushes always run so publish can fire.
-    branches: [main]
-    tags: ["chart-v[0-9]*"]
-  pull_request:
-    paths:
-      - "deploy/charts/buzz/**"
-      - "deploy/charts/buzz-push-gateway/**"
-      - ".github/workflows/helm-chart.yml"
-      - "ct.yaml"
 
 # Match docker.yml: deny-by-default, each job grants only what it needs.
 permissions: {}
