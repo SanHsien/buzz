@@ -47,7 +47,7 @@ function textWithoutAttachments(event: LiveTtsEvent): string {
     )
     .join("\n");
   return withoutMedia.replace(
-    /(^|\n)\s*\|\|\s*\n(?:\s*\n)*\s*\|\|\s*(?=\n|$)/gu,
+    /(^|\n)\s*\|\|[^\S\n]*\n\s*\|\|\s*(?=\n|$)/gu,
     "$1",
   );
 }

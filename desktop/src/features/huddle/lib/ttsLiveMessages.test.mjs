@@ -140,6 +140,16 @@ test("strips attachment markup and skips attachment-only events", () => {
   );
 });
 
+test("strips spoiler markers around blank lines without exponential backtracking", () => {
+  const url = "https://example.com/screenshot.png";
+  const tags = [...base.tags, ["imeta", `url ${url}`, "m image/png"]];
+  const speakable = (content) => speakableText({ ...base, content, tags });
+  assert.equal(speakable("before\n||\n \n\n||\nafter"), "before\n\nafter");
+  const started = performance.now();
+  speakable(`before\n||${"\n".repeat(60)}x`);
+  assert.ok(performance.now() - started < 1000);
+});
+
 test("queues agent messages in live thread arrival order", async () => {
   const spoken = [];
   let releaseFirst;
