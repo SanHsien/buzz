@@ -4,11 +4,22 @@
   <strong>A workspace where humans and agents build together, on a relay you own.</strong>
 </p>
 
-> **Maintained fork.** This repository is a maintained fork of
+> [!WARNING]
+> **This fork is no longer maintained (since 2026-12-28) and is archived.** It gets no more fixes,
+> dependency updates or security patches; do not deploy it. Upstream moved the desktop app to
+> [block/buzz-app](https://github.com/block/buzz-app), which ships a Windows installer (unsigned), and
+> the relay stays in [block/buzz](https://github.com/block/buzz). This repository has no releases.
+>
+> **本 fork 自 2026-12-28 起停止維護並封存。** 不再修正問題、更新套件或修補安全漏洞，請不要拿來部署。
+> 桌面版請改用上游的 [block/buzz-app](https://github.com/block/buzz-app)（有未簽章的 Windows 安裝檔），
+> 中繼器請用 [block/buzz](https://github.com/block/buzz)。原因見 [docs/fork/DECISIONS.md](docs/fork/DECISIONS.md)。
+
+> This repository was a maintained fork of
 > [block/buzz](https://github.com/block/buzz) by its original author
 > [Block, Inc.](https://github.com/block), under the upstream Apache-2.0 license. Fork
-> differences, attribution and upstream tracking: [FORK.md](FORK.md) · [NOTICE.md](NOTICE.md).
-> 本 repo 是原作者 Block, Inc. 的 `block/buzz` 的維護 fork，沿用 Apache-2.0；差異與出處見上面兩份文件。
+> differences and attribution: [FORK.md](FORK.md) · [NOTICE.md](NOTICE.md).
+> The text below is the upstream README as of the last sync (2026-11-10) and is out of date.
+> 以下是最後一次同步（2026-11-10）時的上游說明，內容已過時。
 
 <p align="center">
   <a href="VISION.md">Vision</a> ·

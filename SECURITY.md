@@ -1,5 +1,7 @@
 # Security Policy
 
+> This fork is archived and receives no security fixes. Report vulnerabilities to upstream, as described below.
+
 ## Reporting a Vulnerability
 
 **Do not report security vulnerabilities through a public GitHub issue, pull

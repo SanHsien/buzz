@@ -632,3 +632,13 @@ CI run `48344492120` 的 `Security Domain / Security` 在「Dependency policy」
 - 相依套件的安全公告照舊由本 repo 的 CI 檢查並處理。
 
 **待維護者決定**：封存本 fork，或改 fork `block/buzz-app`。**重審條件**：維護者做出選擇，或本 fork 開始部署中繼器。
+
+## 2026-12-28：停止維護並封存
+
+維護者授權艦隊長判斷，決定封存，不改 fork `block/buzz-app`。
+
+- 本 fork 存在的理由是 Windows 桌面版，上游已把它移到 `block/buzz-app`，而且自己提供 Windows 安裝檔（v1.0.22，未簽章）。
+- 維護者的電腦沒有安裝 Buzz，也沒有部署中繼器。
+- 新開一個 fork 要重做移植，目前沒有非改不可的 Windows 問題。
+
+**重新評估的條件**：維護者開始使用 Buzz，而且上游的 Windows 版有不修的問題；屆時直接 fork `block/buzz-app`。

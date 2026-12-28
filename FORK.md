@@ -1,5 +1,7 @@
 # Fork 維護說明
 
+> **2026-12-28 起停止維護並封存。** 以下保留當時的差異清單供查閱。原因見 `docs/fork/DECISIONS.md`。
+
 本 repo fork 自 [`block/buzz`](https://github.com/block/buzz)（前身 `block/sprout`），沿用 Apache-2.0 與完整 Git 歷史。
 
 ## 為什麼維護 fork
